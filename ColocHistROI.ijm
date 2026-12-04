@@ -1,7 +1,7 @@
 //a macro to generate 2D histogram of 2 channels in a multi-channel image and generate a mask based on colocalisation
 //an image containing the 2D histogram is created and user is prompted to select an ROI
 //thereafter a mask is generated and applied on the original image which will mask out all pixels not corresponding to the selected ROI in the histogram
-//if no histogram is selected, the macro will close
+//if no ROI is selected, the macro will close
 //works also on stacks
 //by Radek Machan, NOBIC, www.nobic.sg
 
@@ -20,7 +20,7 @@ macro "ColocHistROI" {
 	Dialog.addNumber("number of channel B:",2); //select 2nd channel for the 2D histogram
 	Dialog.addNumber("number of bins - channel A:",256); //number of bins for the first channel
 	Dialog.addNumber("number of bins - channel B:",256); //number of bins for the second channel
-	Dialog.addCheckbox("use automatc number of bins", true); //overrides numbers of bins set above and sets it to difference between highest and lowest pixel value
+	Dialog.addCheckbox("use automatic number of bins", true); //overrides numbers of bins set above and sets it to difference between highest and lowest pixel value
 	Dialog.show();
 
 	if (ChanNum < 2) {
@@ -36,7 +36,7 @@ macro "ColocHistROI" {
 			AutoBin = Dialog.getCheckbox();
 	
 			if (ChanA > ChanNum || ChanB > ChanNum) {
-				Dialog.addMessage("Wrongly selected channel, larger thannumber of channels");
+				Dialog.addMessage("Wrongly selected channel, larger than number of channels");
 				Dialog.show();
 			} else CorrectChan = true;
 		}
